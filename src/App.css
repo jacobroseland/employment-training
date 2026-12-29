@@ -151,46 +151,33 @@
     }
   }
 
-  @media (max-width: 40rem) {
-    /* Switches to one column when space is limited. */
-    grid-template-columns: 1fr;
-    /* Adds space between the stacked title and button. */
-    gap: 0.75rem;
+  /* The back link already leads to the learning catalog on article pages. */
+  &:not(:has(.learning-docs)) > .account-action {
+    margin-right: 0;
+  }
+
+  @media (max-width: 56rem) {
+    /* Give each action its own space and wrap at larger text sizes. */
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
 
     > h1 {
-      /* Moves the title into the single available column. */
-      grid-column: 1;
-      /* Keeps the title first in the mobile header. */
-      grid-row: 1;
-    }
-
-    > .back {
-      /* Moves the button into the single available column. */
-      grid-column: 1;
-      /* Places the button beneath the title on small screens. */
-      grid-row: 2;
-      /* Centers the stacked button for balanced mobile layout. */
-      justify-self: center;
-    }
-
-    > .learning-docs {
-      /* Keeps the learning control on the same mobile action row as back. */
-      grid-column: 1;
-      /* Places the learning control beneath the title on small screens. */
-      grid-row: 2;
-      /* Anchors the paired action to the right side of the row. */
-      justify-self: end;
+      flex-basis: 100%;
     }
 
     > .account-action {
-      /* Keeps the account action in the shared mobile action row. */
-      grid-column: 1;
-      /* Places the account action beneath the title on small screens. */
-      grid-row: 2;
-      /* Aligns the account control at the left side of the action row. */
-      justify-self: start;
-      /* Removes the desktop offset when the actions share the full row. */
       margin-right: 0;
+    }
+
+    > :is(.account-action, .learning-docs, .back) {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      padding-inline: 0.5rem;
+      font-size: 0.9375rem;
     }
   }
 }
@@ -282,6 +269,9 @@ main {
 
   > .learning-catalog,
   > .learning-document {
+    /* Let the grid item shrink below the intrinsic width of diagrams and code. */
+    min-width: 0;
+    overflow-wrap: anywhere;
     /* Limits long document lines and card layouts on wide displays. */
     width: min(100%, 70rem);
     /* Centers the learning content within the page. */

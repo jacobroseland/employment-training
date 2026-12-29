@@ -273,14 +273,47 @@
   color: #475569;
 }
 
-@media (max-width: 42rem) {
-  .architecture-map__figure {
-    /* Allows the wide technical diagram to remain readable through horizontal scrolling. */
-    overflow-x: auto;
+.architecture-map__compact {
+  display: none;
+}
+
+@media (max-width: 64rem) {
+  /* Replace the wide drawing and its legend with readable system boundaries. */
+  .architecture-map__figure,
+  .architecture-map__summary {
+    display: none;
   }
 
-  .architecture-map__diagram {
-    /* Preserves service-label legibility instead of shrinking the SVG excessively. */
-    min-width: 70rem;
+  .architecture-map__compact {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 1.25rem;
+    margin: 0;
+    padding: 1.25rem;
+    line-height: 1.5;
+    color: #334155;
+
+    > div {
+      border-inline-start: 0.2rem solid #2563eb;
+      padding-inline-start: 0.875rem;
+    }
+
+    /* Match the local and delivery colors in the desktop diagram. */
+    > div:nth-child(3) {
+      border-color: #7e22ce;
+    }
+
+    > div:nth-child(4) {
+      border-color: #b45309;
+    }
+
+    dt {
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    dd {
+      margin: 0.25rem 0 0;
+    }
   }
 }

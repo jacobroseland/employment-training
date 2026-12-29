@@ -27,9 +27,11 @@ function AppLayout() {
           </Link>
         )}
 
-        <Link className="learning-docs" to="/learning">
-          Learning docs
-        </Link>
+        {!isLearningDocumentRoute && (
+          <Link className="learning-docs" to="/learning">
+            Learning docs
+          </Link>
+        )}
 
         {isConfigured && !isLoading ? (
           user ? (

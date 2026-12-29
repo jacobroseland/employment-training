@@ -14,6 +14,44 @@ function ArchitectureMap() {
         </span>
       </div>
 
+      <dl className="architecture-map__compact">
+        <div>
+          <dt>Browser</dt>
+          <dd>
+            React Router opens an exercise or learning document. React Markdown
+            renders the guides, and the Supabase client manages the session.
+          </dd>
+        </div>
+        <div>
+          <dt>Hosted services</dt>
+          <dd>
+            Vercel serves the React app. Supabase Auth identifies the user, and
+            the data API passes requests to Postgres. Row-level security limits
+            access to the user’s own records.
+          </dd>
+        </div>
+        <div>
+          <dt>Local development</dt>
+          <dd>
+            Vite forwards API calls to Express. GraphQL Yoga handles queries and
+            mutations. For drafts, Zod checks the input and the local Ollama
+            model’s response.
+          </dd>
+          <dd>
+            Local Supabase runs migrations. Storybook and MSW isolate interface
+            states.
+          </dd>
+        </div>
+        <div>
+          <dt>Testing and delivery</dt>
+          <dd>
+            GitHub Actions checks formatting, types and the build. Jest,
+            Supertest and Playwright cover components, APIs and browser flows.
+            Vercel deploys from the main branch.
+          </dd>
+        </div>
+      </dl>
+
       <figure className="architecture-map__figure">
         <svg
           className="architecture-map__diagram"
